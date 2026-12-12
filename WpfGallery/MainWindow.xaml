@@ -1,0 +1,175 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="WpfGallery.MainWindow" Title="ЛР2 · Галерея WPF" Width="1100" Height="790" MinWidth="830" MinHeight="600" Background="{Binding Surface}" Foreground="{StaticResource Ink}" FontFamily="{Binding SelectedFont}" FontSize="{Binding TextSize}">
+<Window.Resources>
+  <DataTemplate x:Key="Swatch"><Border Background="{Binding Brush}" Height="20" Width="48" Margin="4"/></DataTemplate>
+</Window.Resources>
+<DockPanel Margin="18">
+  <TextBlock DockPanel.Dock="Top" Text="Галерея WPF" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,12"/>
+  <TabControl>
+    <TabItem Header="Основное"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+      <GroupBox Header="Персонализация"><StackPanel>
+        <TextBlock Text="Тема"/><ComboBox Width="220" HorizontalAlignment="Left" SelectedIndex="{Binding ThemeIndex, Mode=TwoWay}"><ComboBoxItem Content="Светлая"/><ComboBoxItem Content="Песочная"/><ComboBoxItem Content="Серая"/></ComboBox>
+        <TextBlock Text="Язык демонстрационного приветствия"/><ComboBox Width="220" HorizontalAlignment="Left" SelectedIndex="{Binding LanguageIndex, Mode=TwoWay}"><ComboBoxItem Content="Русский"/><ComboBoxItem Content="English"/></ComboBox>
+        <TextBlock Text="{Binding Greeting}"/>
+      </StackPanel></GroupBox>
+      <GroupBox Header="Шрифты"><StackPanel>
+        <TextBlock Text="Семейство"/><ComboBox Width="220" HorizontalAlignment="Left" SelectedIndex="{Binding FontIndex, Mode=TwoWay}"><ComboBoxItem Content="Segoe UI"/><ComboBoxItem Content="Arial"/><ComboBoxItem Content="Times New Roman"/></ComboBox>
+        <TextBlock Text="Размер текста"/>
+        <Slider Value="{Binding TextSize, Mode=TwoWay}" Minimum="11" Maximum="18" TickFrequency="1" IsSnapToTickEnabled="True" Width="220" HorizontalAlignment="Left"/>
+      </StackPanel></GroupBox>
+      <Button Content="Сбросить настройки" Command="{Binding Reset}" HorizontalAlignment="Left"/>
+    </StackPanel></ScrollViewer></TabItem>
+    <TabItem Header="Цветовая палитра"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,12"><TextBlock Text="Текущая тема" Margin="0,0,10,0"/><TextBlock Text="{Binding ThemeName}" FontWeight="Bold"/></StackPanel>
+      <ItemsControl ItemsSource="{Binding Families}"><ItemsControl.ItemTemplate><DataTemplate>
+        <GroupBox Header="{Binding Name}"><StackPanel>
+          <Border Background="{Binding Brush}" Height="12" Margin="0,0,0,8"/>
+          <DataGrid ItemsSource="{Binding Tones}" IsReadOnly="True" AutoGenerateColumns="False"><DataGrid.Columns>
+            <DataGridTemplateColumn Header="Цвет" CellTemplate="{StaticResource Swatch}" Width="80"/>
+            <DataGridTextColumn Header="RGB (HEX)" Binding="{Binding Rgb}" Width="120"/>
+            <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+          </DataGrid.Columns></DataGrid>
+        </StackPanel></GroupBox>
+      </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+    </StackPanel></ScrollViewer></TabItem>
+    <TabItem Header="Элементы управления"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+      <Expander Header="Кнопки и состояния" IsExpanded="True">
+  <ItemsControl ItemsSource="{Binding Families}"><ItemsControl.ItemTemplate><DataTemplate>
+    <DockPanel Margin="0,3" LastChildFill="True">
+      <Border DockPanel.Dock="Left" Background="{Binding Brush}" Width="7" Margin="0,0,8,0"/>
+      <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" Width="105" VerticalAlignment="Center"/>
+      <WrapPanel><Button Content="Обычная" Background="{Binding Brush}" Foreground="White" ToolTip="Наведите курсор и нажмите"/><Button Content="★" ToolTip="Кнопка с пиктограммой"/><ToggleButton Content="Переключатель" Padding="8,4" Margin="0,0,8,4"/><Button Content="Недоступна" IsEnabled="False"/></WrapPanel>
+    </DockPanel>
+  </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+</Expander>
+<Expander Header="Списки и поля ввода" >
+  <ItemsControl ItemsSource="{Binding Families}"><ItemsControl.ItemTemplate><DataTemplate>
+    <DockPanel Margin="0,3" LastChildFill="True">
+      <Border DockPanel.Dock="Left" Background="{Binding Brush}" Width="7" Margin="0,0,8,0"/>
+      <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" Width="105" VerticalAlignment="Center"/>
+      <WrapPanel>
+  <ListBox Width="125" Margin="0,0,6,0" BorderBrush="{Binding Brush}" ItemsSource="{Binding Tones}" DisplayMemberPath="Name" SelectedIndex="4" Height="65"/>
+  <ComboBox Width="135" BorderBrush="{Binding Brush}" ItemsSource="{Binding Tones}" DisplayMemberPath="Name" SelectedIndex="5" VerticalAlignment="Top"/>
+  <TextBox Width="110" BorderBrush="{Binding Brush}" Text="{Binding Name, Mode=OneWay}" VerticalAlignment="Top"/>
+  <PasswordBox Width="70" BorderBrush="{Binding Brush}" Password="demo" Margin="0,2,6,4" VerticalAlignment="Top"/>
+  <RichTextBox Width="125" Height="65" BorderBrush="{Binding Brush}"><FlowDocument><Paragraph><Bold>Жирный</Bold> и <Italic>курсив</Italic></Paragraph></FlowDocument></RichTextBox>
+</WrapPanel>
+    </DockPanel>
+  </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+</Expander>
+<Expander Header="Текст, дерево и DataGrid" >
+  <ItemsControl ItemsSource="{Binding Families}"><ItemsControl.ItemTemplate><DataTemplate>
+    <DockPanel Margin="0,3" LastChildFill="True">
+      <Border DockPanel.Dock="Left" Background="{Binding Brush}" Width="7" Margin="0,0,8,0"/>
+      <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" Width="105" VerticalAlignment="Center"/>
+      <StackPanel>
+  <TextBlock FontSize="23" Text="Заголовок 1" Foreground="{Binding Brush}"/>
+  <TextBlock FontSize="18" Text="Заголовок 2" Foreground="{Binding Brush}"/>
+  <TextBlock FontSize="15" Text="Заголовок 3" Foreground="{Binding Brush}"/>
+  <TextBlock Text="Обычный текст" Foreground="{Binding Brush}"/>
+  <Label Content="Подпись" Foreground="{Binding Brush}"/>
+  <TreeView Foreground="{Binding Brush}"><TreeViewItem Header="{Binding Name}"><TreeViewItem Header="Вложенный элемент"/></TreeViewItem></TreeView>
+  <DataGrid ItemsSource="{Binding Tones}" AutoGenerateColumns="False" IsReadOnly="True" Height="86" BorderBrush="{Binding Brush}"><DataGrid.Columns><DataGridTextColumn Header="Оттенок" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="RGB" Binding="{Binding Rgb}" Width="*"/></DataGrid.Columns></DataGrid>
+</StackPanel>
+    </DockPanel>
+  </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+</Expander>
+<Expander Header="Прогресс, меню и подсказки" >
+  <ItemsControl ItemsSource="{Binding Families}"><ItemsControl.ItemTemplate><DataTemplate>
+    <DockPanel Margin="0,3" LastChildFill="True">
+      <Border DockPanel.Dock="Left" Background="{Binding Brush}" Width="7" Margin="0,0,8,0"/>
+      <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" Width="105" VerticalAlignment="Center"/>
+      <StackPanel>
+  <Slider x:Name="ProgressSlider" Maximum="100" Value="55"/>
+  <ProgressBar Height="12" Maximum="100" Value="{Binding Value, ElementName=ProgressSlider, Mode=OneWay}" Foreground="{Binding Brush}"/>
+  <Menu Foreground="{Binding Brush}"><MenuItem Header="_Действия"><MenuItem Header="Пример" IsCheckable="True"/><MenuItem Header="Недоступно" IsEnabled="False"/></MenuItem></Menu>
+  <Border BorderBrush="{Binding Brush}" BorderThickness="1" Padding="6" Background="White" ToolTip="Щёлкните правой кнопкой">
+    <Border.ContextMenu><ContextMenu><MenuItem Header="Флажок" IsCheckable="True"/></ContextMenu></Border.ContextMenu>
+    <TextBlock Text="Область контекстного меню" Foreground="{Binding Brush}"/>
+  </Border>
+</StackPanel>
+    </DockPanel>
+  </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+</Expander>
+      <Expander Header="Таблицы"><StackPanel Margin="6">
+  <ToolBarTray><ToolBar>
+    <Button Content="Копировать из первой" Command="{Binding Copy}"/>
+    <Button Content="Вставить во вторую" Command="{Binding Paste}"/>
+  </ToolBar></ToolBarTray>
+  <UniformGrid Columns="2">
+    <GroupBox Header="Первая таблица"><DataGrid Height="170" SelectionMode="Single" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding Primary}" SelectedItem="{Binding SelectedPrimary, Mode=TwoWay}">
+  <DataGrid.Columns><DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="Количество" Binding="{Binding Count}" Width="*"/></DataGrid.Columns>
+</DataGrid></GroupBox>
+    <GroupBox Header="Вторая таблица"><DataGrid Height="170" SelectionMode="Single" IsReadOnly="True" AutoGenerateColumns="False" ItemsSource="{Binding Secondary}" SelectedItem="{Binding SelectedSecondary, Mode=TwoWay}">
+  <DataGrid.Columns><DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/><DataGridTextColumn Header="Количество" Binding="{Binding Count}" Width="*"/></DataGrid.Columns>
+</DataGrid></GroupBox>
+  </UniformGrid>
+  <TextBlock Text="Редактор записи"/>
+  <WrapPanel>
+    <ComboBox Width="155" SelectedIndex="{Binding TableIndex, Mode=TwoWay}"><ComboBoxItem Content="Первая таблица"/><ComboBoxItem Content="Вторая таблица"/></ComboBox>
+    <TextBox Width="150" AutomationProperties.Name="Название" ToolTip="Название" Text="{Binding DraftName, UpdateSourceTrigger=PropertyChanged}"/>
+    <TextBox Width="70" AutomationProperties.Name="Количество" ToolTip="Количество" Text="{Binding DraftCount, UpdateSourceTrigger=PropertyChanged}"/>
+    <Button Content="Добавить" Command="{Binding Add}"/>
+    <Button Content="Сохранить правки" Command="{Binding Edit}"/>
+    <Button Content="Удалить" Command="{Binding Delete}"/>
+  </WrapPanel>
+  <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Margin="0,6"/>
+</StackPanel></Expander>
+    </StackPanel></ScrollViewer></TabItem>
+    <TabItem Header="Контейнеры компоновки"><ScrollViewer VerticalScrollBarVisibility="Auto"><UniformGrid Columns="2" Margin="16">
+      <GroupBox Header="Grid · строки и столбцы"><Grid Height="115">
+        <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="#243B53" Margin="3" Grid.RowSpan="2"><TextBlock Foreground="White" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#126D83" Margin="3" Grid.Column="1"><TextBlock Foreground="White" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#227548" Margin="3" Grid.Row="1" Grid.Column="1"><TextBlock Foreground="White" Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      </Grid></GroupBox>
+      <GroupBox Header="StackPanel · последовательность"><StackPanel Height="115">
+        <Border Background="#243B53" Margin="3" Height="28"><TextBlock Foreground="White" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#126D83" Margin="3" Height="28"><TextBlock Foreground="White" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#227548" Margin="3" Height="28"><TextBlock Foreground="White" Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      </StackPanel></GroupBox>
+      <GroupBox Header="WrapPanel · перенос при нехватке ширины"><WrapPanel MinHeight="115">
+        <Border Background="#243B53" Margin="3" Height="39" Width="108"><TextBlock Foreground="White" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#126D83" Margin="3" Height="39" Width="108"><TextBlock Foreground="White" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#227548" Margin="3" Height="39" Width="108"><TextBlock Foreground="White" Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#A33843" Margin="3" Height="39" Width="108"><TextBlock Foreground="White" Text="4" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#3D5C9B" Margin="3" Height="39" Width="108"><TextBlock Foreground="White" Text="5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      </WrapPanel></GroupBox>
+      <GroupBox Header="DockPanel · закрепление у края"><DockPanel Height="115">
+        <Border Background="#126D83" Margin="3" Height="28" DockPanel.Dock="Top"><TextBlock Foreground="White" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#243B53" Margin="3" Width="75" DockPanel.Dock="Left"><TextBlock Foreground="White" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#3D5C9B" Margin="3" ><TextBlock Foreground="White" Text="5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      </DockPanel></GroupBox>
+      <GroupBox Header="Canvas · фиксированные координаты"><Canvas Height="115" ClipToBounds="True">
+        <Border Background="#243B53" Margin="3" Width="90" Height="40" Canvas.Left="12" Canvas.Top="7"><TextBlock Foreground="White" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#227548" Margin="3" Width="90" Height="40" Canvas.Left="63" Canvas.Top="30"><TextBlock Foreground="White" Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#A33843" Margin="3" Width="90" Height="40" Canvas.Left="117" Canvas.Top="57"><TextBlock Foreground="White" Text="4" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      </Canvas></GroupBox>
+      <GroupBox Header="UniformGrid · равные ячейки"><UniformGrid Rows="2" Columns="2" Height="115">
+        <Border Background="#243B53" Margin="3" ><TextBlock Foreground="White" Text="1" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#126D83" Margin="3" ><TextBlock Foreground="White" Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#227548" Margin="3" ><TextBlock Foreground="White" Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><Border Background="#3D5C9B" Margin="3" ><TextBlock Foreground="White" Text="5" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      </UniformGrid></GroupBox>
+    </UniformGrid></ScrollViewer></TabItem>
+    <TabItem Header="Привязки"><ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Margin="16">
+  <GroupBox Header="BindingMode"><StackPanel>
+    <TextBlock Text="Измените источник, а затем поля ниже. Кнопка меняет источник программно."/>
+    <Button Content="Изменить источник" Command="{Binding ChangeSource}" HorizontalAlignment="Left"/>
+    <TextBlock Text="Общий источник для TwoWay, OneWay, OneTime и Default"/>
+    <TextBox Text="{Binding ModeSource, UpdateSourceTrigger=PropertyChanged}"/>
+    <UniformGrid Columns="2">
+      <TextBlock Text="TwoWay"/><TextBox Text="{Binding ModeSource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+      <TextBlock Text="OneWay"/><TextBox Text="{Binding ModeSource, Mode=OneWay}"/>
+      <TextBlock Text="OneTime"/><TextBox Text="{Binding ModeSource, Mode=OneTime}"/>
+      <TextBlock Text="OneWayToSource"/><TextBox Text="{Binding ReverseSource, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"/>
+      <TextBlock Text="Значение ReverseSource"/><TextBlock Text="{Binding ReverseSource}"/>
+      <TextBlock Text="Default (TextBox.Text)"/><TextBox Text="{Binding ModeSource, Mode=Default}"/>
+    </UniformGrid>
+  </StackPanel></GroupBox>
+  <GroupBox Header="UpdateSourceTrigger"><StackPanel>
+    <TextBlock Text="Каждое поле имеет свой источник. Справа показано его текущее значение."/>
+    <UniformGrid Columns="3">
+      <TextBlock Text="PropertyChanged"/><TextBox Text="{Binding Instant, UpdateSourceTrigger=PropertyChanged}"/><TextBlock Text="{Binding Instant}"/>
+      <TextBlock Text="LostFocus"/><TextBox Text="{Binding OnBlur, UpdateSourceTrigger=LostFocus}"/><TextBlock Text="{Binding OnBlur}"/>
+      <TextBlock Text="Explicit"/><TextBox x:Name="ExplicitInput" Text="{Binding Manual, UpdateSourceTrigger=Explicit}"/><TextBlock Text="{Binding Manual}"/>
+      <TextBlock Text="Default (TextBox.Text)"/><TextBox Text="{Binding DefaultTrigger, UpdateSourceTrigger=Default}"/><TextBlock Text="{Binding DefaultTrigger}"/>
+    </UniformGrid>
+    <Button Content="Обновить Explicit" Click="UpdateExplicit" HorizontalAlignment="Left"/>
+  </StackPanel></GroupBox>
+  <GroupBox Header="Источники и составные привязки"><StackPanel>
+    <Slider x:Name="SampleSlider" Minimum="0" Maximum="100" Value="35" Width="260" HorizontalAlignment="Left"/>
+    <TextBlock Text="{Binding Value, ElementName=SampleSlider, StringFormat='ElementName: {0:F0}'}"/>
+    <TextBlock Tag="RelativeSource Self → Tag" Text="{Binding Tag, RelativeSource={RelativeSource Self}}"/>
+    <TextBlock><TextBlock.Text><MultiBinding StringFormat="{}MultiBinding: {0} / {1}"><Binding Path="Instant"/><Binding Path="OnBlur"/></MultiBinding></TextBlock.Text></TextBlock>
+    <CheckBox Content="Использовать первый источник PriorityBinding" IsChecked="{Binding UsePreferred}"/>
+    <TextBlock><TextBlock.Text><PriorityBinding><Binding Path="PreferredValue"/><Binding Path="ModeSource"/></PriorityBinding></TextBlock.Text></TextBlock>
+  </StackPanel></GroupBox>
+</StackPanel></ScrollViewer></TabItem>
+  </TabControl>
+</DockPanel>
+</Window>
