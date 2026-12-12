@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>ЛР2 · Галерея WPF</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>Галерея WPF</value></data>
+  <data name="General" xml:space="preserve"><value>Основное</value></data>
+  <data name="Personalization" xml:space="preserve"><value>Персонализация</value></data>
+  <data name="Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="Light" xml:space="preserve"><value>Светлая</value></data>
+  <data name="Sand" xml:space="preserve"><value>Песочная</value></data>
+  <data name="Gray" xml:space="preserve"><value>Серая</value></data>
+  <data name="Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="Russian" xml:space="preserve"><value>Русский</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="Fonts" xml:space="preserve"><value>Шрифты</value></data>
+  <data name="FontFamily" xml:space="preserve"><value>Семейство</value></data>
+  <data name="TextSize" xml:space="preserve"><value>Размер текста</value></data>
+  <data name="Reset" xml:space="preserve"><value>Сбросить настройки</value></data>
+  <data name="ColorPalette" xml:space="preserve"><value>Цветовая палитра</value></data>
+  <data name="CurrentTheme" xml:space="preserve"><value>Текущая тема</value></data>
+  <data name="Color" xml:space="preserve"><value>Цвет</value></data>
+  <data name="Name" xml:space="preserve"><value>Наименование</value></data>
+  <data name="Controls" xml:space="preserve"><value>Элементы управления</value></data>
+  <data name="ButtonsAndStates" xml:space="preserve"><value>Кнопки и состояния</value></data>
+  <data name="StandardButton" xml:space="preserve"><value>Обычная</value></data>
+  <data name="HoverAndClick" xml:space="preserve"><value>Наведите курсор и нажмите</value></data>
+  <data name="IconButton" xml:space="preserve"><value>Кнопка с пиктограммой</value></data>
+  <data name="Toggle" xml:space="preserve"><value>Переключатель</value></data>
+  <data name="DisabledButton" xml:space="preserve"><value>Недоступна</value></data>
+  <data name="ListsAndInputs" xml:space="preserve"><value>Списки и поля ввода</value></data>
+  <data name="TextTreeGrid" xml:space="preserve"><value>Текст, дерево и DataGrid</value></data>
+  <data name="Heading1" xml:space="preserve"><value>Заголовок 1</value></data>
+  <data name="Heading2" xml:space="preserve"><value>Заголовок 2</value></data>
+  <data name="Heading3" xml:space="preserve"><value>Заголовок 3</value></data>
+  <data name="PlainText" xml:space="preserve"><value>Обычный текст</value></data>
+  <data name="Label" xml:space="preserve"><value>Подпись</value></data>
+  <data name="NestedItem" xml:space="preserve"><value>Вложенный элемент</value></data>
+  <data name="Shade" xml:space="preserve"><value>Оттенок</value></data>
+  <data name="ProgressMenus" xml:space="preserve"><value>Прогресс, меню и подсказки</value></data>
+  <data name="Actions" xml:space="preserve"><value>_Действия</value></data>
+  <data name="Example" xml:space="preserve"><value>Пример</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Недоступно</value></data>
+  <data name="RightClick" xml:space="preserve"><value>Щёлкните правой кнопкой</value></data>
+  <data name="CheckItem" xml:space="preserve"><value>Флажок</value></data>
+  <data name="ContextMenuArea" xml:space="preserve"><value>Область контекстного меню</value></data>
+  <data name="Tables" xml:space="preserve"><value>Таблицы</value></data>
+  <data name="CopyFromFirst" xml:space="preserve"><value>Копировать из первой</value></data>
+  <data name="PasteIntoSecond" xml:space="preserve"><value>Вставить во вторую</value></data>
+  <data name="FirstTable" xml:space="preserve"><value>Первая таблица</value></data>
+  <data name="RowName" xml:space="preserve"><value>Название</value></data>
+  <data name="Count" xml:space="preserve"><value>Количество</value></data>
+  <data name="SecondTable" xml:space="preserve"><value>Вторая таблица</value></data>
+  <data name="RowEditor" xml:space="preserve"><value>Редактор записи</value></data>
+  <data name="Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="SaveChanges" xml:space="preserve"><value>Сохранить правки</value></data>
+  <data name="Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Layout" xml:space="preserve"><value>Контейнеры компоновки</value></data>
+  <data name="GridLayout" xml:space="preserve"><value>Grid · строки и столбцы</value></data>
+  <data name="StackLayout" xml:space="preserve"><value>StackPanel · последовательность</value></data>
+  <data name="WrapLayout" xml:space="preserve"><value>WrapPanel · перенос при нехватке ширины</value></data>
+  <data name="DockLayout" xml:space="preserve"><value>DockPanel · закрепление у края</value></data>
+  <data name="CanvasLayout" xml:space="preserve"><value>Canvas · фиксированные координаты</value></data>
+  <data name="UniformLayout" xml:space="preserve"><value>UniformGrid · равные ячейки</value></data>
+  <data name="Bindings" xml:space="preserve"><value>Привязки</value></data>
+  <data name="ModeDescription" xml:space="preserve"><value>Измените источник, а затем поля ниже. Кнопка меняет источник программно.</value></data>
+  <data name="ChangeSource" xml:space="preserve"><value>Изменить источник</value></data>
+  <data name="SharedSource" xml:space="preserve"><value>Общий источник для TwoWay, OneWay, OneTime и Default</value></data>
+  <data name="ReverseSourceValue" xml:space="preserve"><value>Значение ReverseSource</value></data>
+  <data name="TriggerDescription" xml:space="preserve"><value>Каждое поле имеет свой источник. Справа показано его текущее значение.</value></data>
+  <data name="UpdateExplicit" xml:space="preserve"><value>Обновить Explicit</value></data>
+  <data name="BindingSources" xml:space="preserve"><value>Источники и составные привязки</value></data>
+  <data name="UsePreferred" xml:space="preserve"><value>Использовать первый источник PriorityBinding</value></data>
+  <data name="Bold" xml:space="preserve"><value>Жирный</value></data>
+  <data name="And" xml:space="preserve"><value> и </value></data>
+  <data name="Italic" xml:space="preserve"><value>курсив</value></data>
+  <data name="Greeting" xml:space="preserve"><value>Добро пожаловать в галерею WPF</value></data>
+  <data name="EditorHint" xml:space="preserve"><value>Выберите таблицу, укажите название и количество.</value></data>
+  <data name="InvalidRow" xml:space="preserve"><value>Введите название и целое неотрицательное количество.</value></data>
+  <data name="Added" xml:space="preserve"><value>Добавлено: {0}.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Сохранено: {0}.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Удалено: {0}.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Скопировано: {0}.</value></data>
+  <data name="Pasted" xml:space="preserve"><value>Во вторую таблицу вставлено: {0}.</value></data>
+  <data name="InitialValue" xml:space="preserve"><value>Исходное значение</value></data>
+  <data name="SampleStart" xml:space="preserve"><value>Начало</value></data>
+  <data name="SourceChange" xml:space="preserve"><value>Изменение {0}</value></data>
+  <data name="PreferredSource" xml:space="preserve"><value>Приоритетный источник</value></data>
+  <data name="PrimaryColor" xml:space="preserve"><value>Основной</value></data>
+  <data name="AccentColor" xml:space="preserve"><value>Акцентный</value></data>
+  <data name="SuccessColor" xml:space="preserve"><value>Успех</value></data>
+  <data name="ErrorColor" xml:space="preserve"><value>Ошибка</value></data>
+  <data name="InfoColor" xml:space="preserve"><value>Информация</value></data>
+  <data name="ShadeName" xml:space="preserve"><value>{0} {1:00}</value></data>
+</root>

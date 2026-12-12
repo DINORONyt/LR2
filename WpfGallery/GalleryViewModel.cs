@@ -6,7 +6,7 @@ namespace WpfGallery;
 
 public sealed class GalleryViewModel : ObservableObject
 {
-    private static readonly string[] ThemeNames = ["Светлая", "Песочная", "Серая"];
+    private static readonly string[] ThemeKeys = ["Light", "Sand", "Gray"];
     private static readonly Brush[] Surfaces = [Brushes.WhiteSmoke, Brushes.OldLace, Brushes.Gainsboro];
     private static readonly FontFamily[] Fonts = [new("Segoe UI"), new("Arial"), new("Times New Roman")];
 
@@ -20,14 +20,15 @@ public sealed class GalleryViewModel : ObservableObject
     private (string Name, int Count)? _clipboard;
     private string _draftName = "";
     private string _draftCount = "1";
-    private string _status = "Выберите таблицу, укажите название и количество.";
-    private string _modeSource = "Исходное значение";
+    private string _statusKey = "EditorHint";
+    private string? _statusName;
+    private LocalizedText _modeSample = LocalizedText.FromResource("InitialValue");
     private int _sourceChanges;
     private string _reverseSource = "";
-    private string _instant = "Начало";
-    private string _onBlur = "Начало";
-    private string _manual = "Начало";
-    private string _defaultTrigger = "Начало";
+    private string? _instant;
+    private string? _onBlur;
+    private string? _manual;
+    private string? _defaultTrigger;
     private bool _usePreferred;
 
     public GalleryViewModel()
@@ -38,7 +39,7 @@ public sealed class GalleryViewModel : ObservableObject
         Copy = new RelayCommand(CopyRow, () => SelectedPrimary is not null);
         Paste = new RelayCommand(PasteRow, () => _clipboard is not null);
         Reset = new RelayCommand(ResetSettings);
-        ChangeSource = new RelayCommand(() => ModeSource = $"Изменение {++_sourceChanges}");
+        ChangeSource = new RelayCommand(() => ModeSample = LocalizedText.FromResource("SourceChange", ++_sourceChanges));
     }
 
     public IReadOnlyList<ColorFamily> Families { get; } = Palette.Create();
@@ -57,7 +58,7 @@ public sealed class GalleryViewModel : ObservableObject
         get => _themeIndex;
         set
         {
-            if (value >= 0 && value < ThemeNames.Length && Set(ref _themeIndex, value))
+            if (value >= 0 && value < ThemeKeys.Length && Set(ref _themeIndex, value))
             {
                 Notify(nameof(ThemeName));
                 Notify(nameof(Surface));
@@ -70,8 +71,18 @@ public sealed class GalleryViewModel : ObservableObject
         get => _languageIndex;
         set
         {
-            if (Set(ref _languageIndex, value))
-                Notify(nameof(Greeting));
+            if (value is not (0 or 1) || !Set(ref _languageIndex, value))
+                return;
+
+            Localization.Instance.SetEnglish(value == 1);
+            Notify(nameof(ThemeName));
+            Notify(nameof(Status));
+            Notify(nameof(ModeSource));
+            Notify(nameof(Instant));
+            Notify(nameof(OnBlur));
+            Notify(nameof(Manual));
+            Notify(nameof(DefaultTrigger));
+            Notify(nameof(PreferredValue));
         }
     }
 
@@ -85,9 +96,8 @@ public sealed class GalleryViewModel : ObservableObject
         }
     }
 
-    public string ThemeName => ThemeNames[ThemeIndex];
+    public string ThemeName => Localization.Instance[ThemeKeys[ThemeIndex]];
     public Brush Surface => Surfaces[ThemeIndex];
-    public string Greeting => LanguageIndex == 1 ? "Welcome to the WPF gallery" : "Добро пожаловать в галерею WPF";
     public FontFamily SelectedFont => Fonts[FontIndex];
     public double TextSize { get => _textSize; set => Set(ref _textSize, value); }
 
@@ -126,13 +136,34 @@ public sealed class GalleryViewModel : ObservableObject
 
     public string DraftName { get => _draftName; set => Set(ref _draftName, value); }
     public string DraftCount { get => _draftCount; set => Set(ref _draftCount, value); }
-    public string Status { get => _status; private set => Set(ref _status, value); }
-    public string ModeSource { get => _modeSource; set => Set(ref _modeSource, value); }
+    public string Status => _statusName is { } name
+        ? Localization.Instance.Format(_statusKey, name)
+        : Localization.Instance[_statusKey];
+    public LocalizedText ModeSample
+    {
+        get => _modeSample;
+        private set
+        {
+            if (Set(ref _modeSample, value))
+                Notify(nameof(ModeSource));
+        }
+    }
+
+    public string ModeSource
+    {
+        get => ModeSample.Text;
+        set
+        {
+            if (value != ModeSource)
+                ModeSample = LocalizedText.Literal(value);
+        }
+    }
+
     public string ReverseSource { get => _reverseSource; set => Set(ref _reverseSource, value); }
-    public string Instant { get => _instant; set => Set(ref _instant, value); }
-    public string OnBlur { get => _onBlur; set => Set(ref _onBlur, value); }
-    public string Manual { get => _manual; set => Set(ref _manual, value); }
-    public string DefaultTrigger { get => _defaultTrigger; set => Set(ref _defaultTrigger, value); }
+    public string Instant { get => _instant ?? Localization.Instance["SampleStart"]; set => Set(ref _instant, value); }
+    public string OnBlur { get => _onBlur ?? Localization.Instance["SampleStart"]; set => Set(ref _onBlur, value); }
+    public string Manual { get => _manual ?? Localization.Instance["SampleStart"]; set => Set(ref _manual, value); }
+    public string DefaultTrigger { get => _defaultTrigger ?? Localization.Instance["SampleStart"]; set => Set(ref _defaultTrigger, value); }
 
     public bool UsePreferred
     {
@@ -144,7 +175,7 @@ public sealed class GalleryViewModel : ObservableObject
         }
     }
 
-    public object PreferredValue => UsePreferred ? "Приоритетный источник" : DependencyProperty.UnsetValue;
+    public object PreferredValue => UsePreferred ? Localization.Instance["PreferredSource"] : DependencyProperty.UnsetValue;
 
     private ObservableCollection<GalleryRow> ActiveTable => TableIndex == 0 ? Primary : Secondary;
     private GalleryRow? ActiveRow => TableIndex == 0 ? SelectedPrimary : SelectedSecondary;
@@ -170,7 +201,7 @@ public sealed class GalleryViewModel : ObservableObject
         name = DraftName.Trim();
         if (!int.TryParse(DraftCount, out count) || count < 0 || name.Length == 0)
         {
-            Status = "Введите название и целое неотрицательное количество.";
+            ShowStatus("InvalidRow");
             return false;
         }
 
@@ -189,7 +220,7 @@ public sealed class GalleryViewModel : ObservableObject
         else
             SelectedSecondary = row;
 
-        Status = $"Добавлено: {name}.";
+        ShowStatus("Added", name);
     }
 
     private void EditRow()
@@ -199,7 +230,7 @@ public sealed class GalleryViewModel : ObservableObject
 
         row.Name = name;
         row.Count = count;
-        Status = $"Сохранено: {name}.";
+        ShowStatus("Saved", name);
     }
 
     private void DeleteRow()
@@ -213,7 +244,7 @@ public sealed class GalleryViewModel : ObservableObject
         else
             SelectedSecondary = null;
 
-        Status = $"Удалено: {row.Name}.";
+        ShowStatus("Deleted", row.Name);
     }
 
     private void CopyRow()
@@ -223,7 +254,7 @@ public sealed class GalleryViewModel : ObservableObject
 
         _clipboard = (row.Name, row.Count);
         Paste.Refresh();
-        Status = $"Скопировано: {row.Name}.";
+        ShowStatus("Copied", row.Name);
     }
 
     private void PasteRow()
@@ -234,7 +265,14 @@ public sealed class GalleryViewModel : ObservableObject
         var row = new GalleryRow(copy.Name, copy.Count);
         Secondary.Add(row);
         SelectedSecondary = row;
-        Status = $"Во вторую таблицу вставлено: {row.Name}.";
+        ShowStatus("Pasted", row.Name);
+    }
+
+    private void ShowStatus(string key, string? name = null)
+    {
+        _statusKey = key;
+        _statusName = name;
+        Notify(nameof(Status));
     }
 
     private void ResetSettings()

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="WindowTitle" xml:space="preserve"><value>Lab 2 · WPF Gallery</value></data>
+  <data name="GalleryTitle" xml:space="preserve"><value>WPF Gallery</value></data>
+  <data name="General" xml:space="preserve"><value>General</value></data>
+  <data name="Personalization" xml:space="preserve"><value>Personalization</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Sand" xml:space="preserve"><value>Sand</value></data>
+  <data name="Gray" xml:space="preserve"><value>Gray</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Russian" xml:space="preserve"><value>Russian</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="Fonts" xml:space="preserve"><value>Fonts</value></data>
+  <data name="FontFamily" xml:space="preserve"><value>Font family</value></data>
+  <data name="TextSize" xml:space="preserve"><value>Text size</value></data>
+  <data name="Reset" xml:space="preserve"><value>Reset settings</value></data>
+  <data name="ColorPalette" xml:space="preserve"><value>Color palette</value></data>
+  <data name="CurrentTheme" xml:space="preserve"><value>Current theme</value></data>
+  <data name="Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Controls" xml:space="preserve"><value>Controls</value></data>
+  <data name="ButtonsAndStates" xml:space="preserve"><value>Buttons and states</value></data>
+  <data name="StandardButton" xml:space="preserve"><value>Standard</value></data>
+  <data name="HoverAndClick" xml:space="preserve"><value>Hover and click</value></data>
+  <data name="IconButton" xml:space="preserve"><value>Icon button</value></data>
+  <data name="Toggle" xml:space="preserve"><value>Toggle</value></data>
+  <data name="DisabledButton" xml:space="preserve"><value>Disabled</value></data>
+  <data name="ListsAndInputs" xml:space="preserve"><value>Lists and inputs</value></data>
+  <data name="TextTreeGrid" xml:space="preserve"><value>Text, tree and data grid</value></data>
+  <data name="Heading1" xml:space="preserve"><value>Heading 1</value></data>
+  <data name="Heading2" xml:space="preserve"><value>Heading 2</value></data>
+  <data name="Heading3" xml:space="preserve"><value>Heading 3</value></data>
+  <data name="PlainText" xml:space="preserve"><value>Plain text</value></data>
+  <data name="Label" xml:space="preserve"><value>Label</value></data>
+  <data name="NestedItem" xml:space="preserve"><value>Nested item</value></data>
+  <data name="Shade" xml:space="preserve"><value>Shade</value></data>
+  <data name="ProgressMenus" xml:space="preserve"><value>Progress, menus and tooltips</value></data>
+  <data name="Actions" xml:space="preserve"><value>_Actions</value></data>
+  <data name="Example" xml:space="preserve"><value>Example</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="RightClick" xml:space="preserve"><value>Right-click</value></data>
+  <data name="CheckItem" xml:space="preserve"><value>Check item</value></data>
+  <data name="ContextMenuArea" xml:space="preserve"><value>Context menu area</value></data>
+  <data name="Tables" xml:space="preserve"><value>Tables</value></data>
+  <data name="CopyFromFirst" xml:space="preserve"><value>Copy from first table</value></data>
+  <data name="PasteIntoSecond" xml:space="preserve"><value>Paste into second table</value></data>
+  <data name="FirstTable" xml:space="preserve"><value>First table</value></data>
+  <data name="RowName" xml:space="preserve"><value>Name</value></data>
+  <data name="Count" xml:space="preserve"><value>Quantity</value></data>
+  <data name="SecondTable" xml:space="preserve"><value>Second table</value></data>
+  <data name="RowEditor" xml:space="preserve"><value>Record editor</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Layout" xml:space="preserve"><value>Layout containers</value></data>
+  <data name="GridLayout" xml:space="preserve"><value>Grid · rows and columns</value></data>
+  <data name="StackLayout" xml:space="preserve"><value>StackPanel · sequential layout</value></data>
+  <data name="WrapLayout" xml:space="preserve"><value>WrapPanel · wraps when space runs out</value></data>
+  <data name="DockLayout" xml:space="preserve"><value>DockPanel · docks to edges</value></data>
+  <data name="CanvasLayout" xml:space="preserve"><value>Canvas · fixed coordinates</value></data>
+  <data name="UniformLayout" xml:space="preserve"><value>UniformGrid · equal cells</value></data>
+  <data name="Bindings" xml:space="preserve"><value>Bindings</value></data>
+  <data name="ModeDescription" xml:space="preserve"><value>Edit the source and the fields below. The button changes the source in code.</value></data>
+  <data name="ChangeSource" xml:space="preserve"><value>Change source</value></data>
+  <data name="SharedSource" xml:space="preserve"><value>Shared source for TwoWay, OneWay, OneTime and Default</value></data>
+  <data name="ReverseSourceValue" xml:space="preserve"><value>ReverseSource value</value></data>
+  <data name="TriggerDescription" xml:space="preserve"><value>Each field has its own source. Its current value is shown on the right.</value></data>
+  <data name="UpdateExplicit" xml:space="preserve"><value>Update Explicit</value></data>
+  <data name="BindingSources" xml:space="preserve"><value>Sources and composite bindings</value></data>
+  <data name="UsePreferred" xml:space="preserve"><value>Use the first PriorityBinding source</value></data>
+  <data name="Bold" xml:space="preserve"><value>Bold</value></data>
+  <data name="And" xml:space="preserve"><value> and </value></data>
+  <data name="Italic" xml:space="preserve"><value>italic</value></data>
+  <data name="Greeting" xml:space="preserve"><value>Welcome to the WPF gallery</value></data>
+  <data name="EditorHint" xml:space="preserve"><value>Select a table and enter a name and quantity.</value></data>
+  <data name="InvalidRow" xml:space="preserve"><value>Enter a name and a non-negative whole number.</value></data>
+  <data name="Added" xml:space="preserve"><value>Added: {0}.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved: {0}.</value></data>
+  <data name="Deleted" xml:space="preserve"><value>Deleted: {0}.</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied: {0}.</value></data>
+  <data name="Pasted" xml:space="preserve"><value>Pasted into the second table: {0}.</value></data>
+  <data name="InitialValue" xml:space="preserve"><value>Initial value</value></data>
+  <data name="SampleStart" xml:space="preserve"><value>Start</value></data>
+  <data name="SourceChange" xml:space="preserve"><value>Change {0}</value></data>
+  <data name="PreferredSource" xml:space="preserve"><value>Preferred source</value></data>
+  <data name="PrimaryColor" xml:space="preserve"><value>Primary</value></data>
+  <data name="AccentColor" xml:space="preserve"><value>Accent</value></data>
+  <data name="SuccessColor" xml:space="preserve"><value>Success</value></data>
+  <data name="ErrorColor" xml:space="preserve"><value>Error</value></data>
+  <data name="InfoColor" xml:space="preserve"><value>Information</value></data>
+  <data name="ShadeName" xml:space="preserve"><value>{0} {1:00}</value></data>
+</root>
